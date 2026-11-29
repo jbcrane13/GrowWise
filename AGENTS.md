@@ -17,6 +17,24 @@ Before starting work, read **`docs/architecture/ADR.md`** for architecture decis
 | Design spec | `docs/superpowers/specs/2026-03-09-full-ui-redesign-design.md` | Full UI redesign specification |
 | PRD | `docs/product/gardening-app-prd.md` | Product requirements |
 
+## Worktree setup
+
+Run `bash scripts/setup-worktree.sh` in every new worktree before starting work. It is noninteractive and rerunnable: it checks that Swift, SwiftLint, SwiftFormat and git-lfs are installed (it never installs them) and enables and verifies the codex-review gate through `~/.claude/scripts/enable-review-gate.sh` (set `SKIP_REVIEW_GATE=1` on a host without Codex). It runs no builds or tests (those run on mac-mini over SSH) and leaves secrets, branches, pulls and pushes alone.
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues on `jbcrane13/GrowWise`, through the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five triage roles map to this repo's labels: `triage`, `status:needs-info`, `status:ready`, `needs:blake`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: the architecture records are in `docs/architecture/ADR.md`. `GLOSSARY.md` does not exist yet; it is created at the repo root when the first domain term is defined (the domain-modeling convention). See `docs/agents/domain.md`.
+
 ## OVERVIEW
 
 GrowWise (branded **Cultivation**) is an iOS gardening companion app (iOS 17+) using Swift 6 strict concurrency, SwiftData with CloudKit sync, and SwiftUI. After a full UI redesign (March 2026), i[...]
